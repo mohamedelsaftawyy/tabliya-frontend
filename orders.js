@@ -35,7 +35,7 @@ async function loadOrders() {
 
         const table = document.createElement('table');
         table.className = 'table';
-        table.innerHTML = '<thead><tr><th>Order</th><th>Date</th><th>Type</th><th>Status</th><th>Payment</th><th>Total</th></tr></thead><tbody></tbody>';
+        table.innerHTML = '<thead><tr><th>Order</th><th>Date</th><th>Type</th><th>Status</th><th>Payment</th><th>Total</th><th></th></tr></thead><tbody></tbody>';
 
         data.data.forEach(order => {
             // For pickup orders, "delivered" means the customer collected it
@@ -51,6 +51,7 @@ async function loadOrders() {
                 <td>${esc(status)}</td>
                 <td>${order.PAYMENT_METHOD === 'card' ? 'Card' : 'Cash'} (${esc(order.PAYMENT_STATUS)})</td>
                 <td>${Number(order.TOTAL).toFixed(2)} EGP</td>
+                <td><a href="track.html?id=${esc(order.ID)}" class="btn btn-sm btn-outline-dark">Track</a></td>
             `;
             table.querySelector('tbody').appendChild(row); // rows go inside <tbody> so Bootstrap styles them
         });

@@ -1,0 +1,314 @@
+/* General Styling */
+/* * selects every element on the page */
+* {
+    margin: 0;               /* remove the browser's default outer spacing */
+    padding: 0;              /* remove the browser's default inner spacing */
+    box-sizing: border-box;  /* width/height include padding and border, so sizes are easier to control */
+}
+
+/* Tabliya colours used in this file:
+   brick red  #B5452B  -> buttons, headings, prices
+   saffron    #E3A72F  -> highlights and hover colour
+   Nile green #1E3B2C  -> navbar, footer, dark text
+   cream      #F4EEE2  -> page background
+   paper      #FBF8F2  -> cards and forms */
+body {
+    font-family: Arial, sans-serif;  /* font for the whole page (sans-serif is the backup) */
+    background-color: #F4EEE2;       /* cream page background */
+    color: #333;                     /* default dark grey text */
+}
+
+/* Navigation */
+/* The bar at the top of the page with the logo and the links */
+.navbar {
+    display: flex;                    /* place the logo and the links in one row */
+    justify-content: space-between;   /* logo on the left, links on the right */
+    align-items: center;              /* center them vertically */
+    padding: 20px 8%;                 /* 20px top/bottom, 8% of the page width left/right */
+    background-color: #1E3B2C;        /* Nile green bar */
+    color: white;
+}
+
+/* The <span> inside the restaurant name gets the saffron colour */
+.navbar h2 span {
+    color: #E3A72F;
+}
+
+/* The logo image next to the restaurant name */
+.navbar .logo {
+    height: 45px;             /* fixed height, width adjusts automatically */
+    vertical-align: middle;   /* line the image up with the text */
+    margin-right: 8px;        /* small gap between the logo and the name */
+}
+
+/* Links in the navbar */
+.navbar a {
+    color: white;
+    text-decoration: none;    /* remove the underline */
+    font-weight: bold;
+}
+
+/* :hover = when the mouse is over the link */
+.navbar a:hover {
+    color: #E3A72F;
+}
+
+/* Hero Section */
+/* The big banner at the top of the home page.
+   The first layer is a dark see-through colour (rgba, 0.55 = 55% dark)
+   on top of the photo, so the white text is easy to read.
+   center / cover = keep the photo centred and fill the whole area */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('images/hero.jpg') center / cover;
+    color: white;
+    text-align: center;
+    padding: 90px 20px;   /* makes the banner tall */
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;  /* space under the title */
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+/* The "View Menu" button inside the hero (it is an <a> link styled like a button) */
+.hero-btn {
+    display: inline-block;        /* lets a link have padding like a button */
+    background-color: #E3A72F;    /* saffron */
+    color: #1E3B2C;               /* Nile green text */
+    padding: 12px 25px;
+    border-radius: 5px;           /* rounded corners */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-btn:hover {
+    background-color: #f0bd55;    /* lighter saffron on hover */
+}
+
+/* Menu Section */
+/* The part of the page that lists the dishes */
+.menu-section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.menu-section h2 {
+    color: #B5452B;       /* brick red heading */
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+/* Small grey text under section titles */
+.section-description {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Button */
+/* Style for every <button> on the site */
+button {
+    background-color: #B5452B;   /* brick red */
+    color: white;
+    padding: 13px 25px;
+    border: none;                /* remove the default grey border */
+    border-radius: 5px;
+    cursor: pointer;             /* hand cursor so it looks clickable */
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #8f3520;   /* darker red on hover */
+}
+
+/* Menu Container */
+/* A grid that holds the dish cards.
+   auto-fit + minmax(220px, 1fr) = as many columns as fit,
+   each at least 220px wide, so it works on phones and laptops */
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;               /* space between the cards */
+    max-width: 1100px;       /* the grid never gets wider than this */
+    margin: 30px auto;       /* auto left/right = centred on the page */
+    text-align: left;
+}
+
+/* Grey message shown before/while dishes load ("Loading menu...") */
+.placeholder {
+    color: #888;
+    text-align: center;
+    grid-column: 1 / -1;     /* stretch across all grid columns */
+}
+
+/* Individual Menu Card */
+/* One card for each dish */
+.menu-card {
+    background-color: #FBF8F2;                   /* paper colour */
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5ddd0;                   /* light border */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);  /* soft shadow under the card */
+    transition: transform 0.2s;                  /* animate the hover movement over 0.2 seconds */
+}
+
+/* Card moves up 5px when the mouse is over it */
+.menu-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Dish name */
+.menu-card h3 {
+    color: #1E3B2C;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Dish details (description, category) */
+.menu-card p {
+    color: #666;
+    margin: 10px 0;
+}
+
+/* Dish price */
+.menu-card .price {
+    color: #B5452B;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Error Message */
+/* Red text for errors (e.g. "Cannot connect to server") */
+.error {
+    color: #d62828;
+    text-align: center;
+    grid-column: 1 / -1;   /* full width when it is inside the grid */
+}
+
+/* Footer */
+/* The bar at the bottom of the page */
+footer {
+    background-color: #1E3B2C;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+/* These rules only apply when the screen is 600px wide or less (phones) */
+@media (max-width: 600px) {
+
+    .hero h1 {
+        font-size: 28px;   /* smaller title on phones */
+    }
+
+    .navbar {
+        padding: 20px 5%;  /* less side space on phones */
+    }
+
+    .menu-section {
+        padding: 40px 5%;
+    }
+}
+
+/* Auth pages (login / signup / home) */
+/* Centres the form card in the middle of the screen */
+.container {
+    min-height: 100vh;         /* at least the full height of the screen */
+    display: flex;
+    align-items: center;       /* centre vertically */
+    justify-content: center;   /* centre horizontally */
+    padding: 20px;
+}
+
+/* The white box that holds a form */
+.form-card {
+    background: #FBF8F2;
+    width: 100%;
+    max-width: 400px;          /* never wider than 400px */
+    padding: 35px;
+    border-radius: 10px;
+    border: 1px solid #e5ddd0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Form title ("Login", "Sign Up") */
+.form-card h2 {
+    color: #B5452B;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* One label + input + error message */
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;            /* label on its own line above the input */
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #1E3B2C;
+}
+
+.input-group input {
+    width: 100%;               /* input fills the card width */
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+/* :focus = the input the user is typing in */
+.input-group input:focus {
+    outline: none;             /* remove the browser's default blue outline */
+    border-color: #E3A72F;     /* saffron border instead */
+}
+
+/* Error text under an input (e.g. "Invalid email") */
+.input-group .error {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    margin-top: 4px;
+    min-height: 16px;          /* keeps the space even when empty, so the form doesn't jump */
+}
+
+/* The submit button fills the card width */
+.form-card button[type="submit"] {
+    width: 100%;
+}
+
+/* "Already have an account? Login" text under the form */
+.switch {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.switch a {
+    color: #B5452B;
+    font-weight: bold;
+}
+
+/* The links on the right side of the navbar, in one row with a gap */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* The "My Account" card */
+.home-card {
+    text-align: center;
+}
+
+.home-card button {
+    margin: 8px 4px 0;   /* top 8px, sides 4px, bottom 0 */
+}

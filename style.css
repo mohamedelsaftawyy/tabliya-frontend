@@ -515,3 +515,23 @@ footer {
 .actions button {
     margin: 2px;
 }
+
+/* Profile form on My Account: fields line up on the left */
+.profile-form {
+    text-align: left;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5ddd0;   /* thin line between the buttons and the form */
+}
+
+.profile-form h3 {
+    color: #1E3B2C;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* The save button fills the width */
+.profile-form button {
+    width: 100%;
+    margin: 0;
+}

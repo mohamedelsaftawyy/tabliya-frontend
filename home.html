@@ -16,6 +16,30 @@
     <button id="logoutBtn" style="display:none">Logout</button>
     <!-- Only shown to the admin (see loadUser below) -->
     <button id="adminBtn" style="display:none" onclick="window.location.href='admin.html'">Admin Dashboard</button>
+
+    <!-- Edit my details (hidden until the user is loaded) -->
+    <form id="profileForm" class="profile-form" novalidate style="display:none">
+      <h3>My Details</h3>
+
+      <div class="input-group">
+        <label for="profileName">Name</label>
+        <input type="text" id="profileName" maxlength="100" />
+      </div>
+
+      <div class="input-group">
+        <label for="profilePhone">Phone</label>
+        <input type="tel" id="profilePhone" maxlength="20" />
+      </div>
+
+      <div class="input-group">
+        <label for="profileAddress">Address</label>
+        <input type="text" id="profileAddress" maxlength="255" />
+      </div>
+
+      <span class="error" id="profileErr"></span>
+      <span class="success" id="profileMsg"></span>
+      <button type="submit">Save Changes</button>
+    </form>
   </div>
 </div>
 
@@ -25,6 +49,9 @@
   const roleText = document.getElementById("roleText");
   const logoutBtn = document.getElementById("logoutBtn");
   const adminBtn = document.getElementById("adminBtn");
+  const profileForm = document.getElementById("profileForm");
+  const profileErr = document.getElementById("profileErr");
+  const profileMsg = document.getElementById("profileMsg");
 
   // Ask the backend who is logged in (the cookie proves it)
   async function loadUser() {
@@ -50,10 +77,54 @@
       if (data.user.ROLE === "admin") {
         adminBtn.style.display = "inline-block";
       }
+
+      // Fill the form with the saved details (|| '' = empty box if nothing saved)
+      document.getElementById("profileName").value = data.user.NAME;
+      document.getElementById("profilePhone").value = data.user.PHONE || '';
+      document.getElementById("profileAddress").value = data.user.ADDRESS || '';
+      profileForm.style.display = "block";
     } catch (err) {
       welcomeText.textContent = "Cannot connect to server";
     }
   }
+
+  // Save my details (PATCH /users/me)
+  profileForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("profileName").value.trim();
+    const phone = document.getElementById("profilePhone").value.trim();
+    const address = document.getElementById("profileAddress").value.trim();
+
+    profileMsg.innerText = "";
+
+    // Same check as the backend
+    if (name.length < 2) {
+      profileErr.innerText = "Name must be at least 2 characters";
+      return;
+    }
+    profileErr.innerText = "";
+
+    try {
+      const res = await fetch(`${API}/users/me`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ name, phone, address })
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok) {
+        profileMsg.innerText = data.message;
+        loadUser(); // show the new name in "Welcome ..."
+      } else {
+        profileErr.innerText = data.message || "Could not save";
+      }
+    } catch (err) {
+      profileErr.innerText = "Cannot connect to server";
+    }
+  });
 
   // Logout: backend clears the cookie, then go back to login
   logoutBtn.addEventListener("click", async () => {

@@ -128,8 +128,9 @@ button:hover {
 
 /* Menu Container */
 /* A grid that holds the dish cards.
-   auto-fit + minmax(220px, 1fr) = as many columns as fit,
-   each at least 220px wide, so it works on phones and laptops */
+   auto-fill + minmax(220px, 1fr) = as many columns as fit,
+   each at least 220px wide, so it works on phones and laptops.
+   auto-fill keeps empty columns, so a single card stays normal size */
 .menu-container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -140,10 +141,16 @@ button:hover {
 }
 
 /* Grey message shown before/while dishes load ("Loading menu...") */
+/* Bootstrap also has a .placeholder class (a grey loading box),
+   so the last 4 lines switch that off and keep our plain text */
 .placeholder {
     color: #888;
     text-align: center;
     grid-column: 1 / -1;     /* stretch across all grid columns */
+    display: block;
+    background-color: transparent;
+    opacity: 1;
+    cursor: auto;
 }
 
 /* Individual Menu Card */
@@ -349,4 +356,70 @@ footer {
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+}
+
+/* "Add to cart" button fills the card width */
+.add-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Tables (cart and orders) centred, and scroll sideways on small phones */
+.table-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow-x: auto;
+    text-align: left;
+}
+
+/* Small dish photo in the cart table */
+.cart-img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 8px;
+}
+
+/* Quantity box in the cart */
+.qty-input {
+    max-width: 80px;
+}
+
+/* Cart total under the table */
+.price-total {
+    max-width: 1000px;
+    margin: 10px auto;
+    text-align: right;
+    font-size: 22px;
+    font-weight: bold;
+    color: #B5452B;
+}
+
+/* Checkout form centred under the cart */
+.checkout-card {
+    margin: 30px auto;
+    text-align: left;
+}
+
+/* Radio button groups (order type, payment) */
+.choice-group {
+    margin-bottom: 16px;
+}
+
+.choice-group p {
+    font-weight: bold;
+    color: #1E3B2C;
+    margin-bottom: 6px;
+}
+
+.choice-group label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Bootstrap tables use our paper colour instead of white */
+.table {
+    --bs-table-bg: #FBF8F2;
+    vertical-align: middle;   /* text lines up with the photos and inputs */
 }

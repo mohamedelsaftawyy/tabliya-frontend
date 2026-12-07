@@ -53,9 +53,20 @@ function showItems(items) {
             <h3>${esc(item.NAME)}</h3>
             <p>${esc(item.DESCRIPTION)}</p>
             <p class="price">${Number(item.PRICE).toFixed(2)} EGP</p>
+            ${item.IS_AVAILABLE ? '<button class="add-btn">Add to cart</button>' : ''}
         `;
         // Clicking a card opens that dish on the backend, which saves it in the lastViewedItem cookie
         card.addEventListener('click', () => viewItem(item.ID));
+
+        // "Add to cart" button (sold-out cards don't have one)
+        const addBtn = card.querySelector('.add-btn');
+        if (addBtn) {
+            addBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // stop the click from also reaching the card (last viewed)
+                addToCart(item.ID, addBtn);
+            });
+        }
+
         result.appendChild(card);
     });
 }
@@ -127,6 +138,40 @@ async function getLastViewed() {
         document.getElementById('lastViewed').textContent = 'Last viewed: ' + data.data.NAME;
     } catch (error) {
         console.error('Error fetching last viewed dish:', error);
+    }
+}
+
+// Add one dish to the cart (the backend saves it in CART_ITEMS)
+async function addToCart(id, btn) {
+    try {
+        const response = await fetch(`${API}/cart`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ menuItemId: id, quantity: 1 })
+        });
+
+        // Not logged in -> go to login first
+        if (response.status === 401) {
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+            btn.textContent = 'Added ✓';
+        } else {
+            btn.textContent = data.message || 'Could not add';
+        }
+
+        // Put the button text back after 1.5 seconds
+        setTimeout(() => {
+            btn.textContent = 'Add to cart';
+        }, 1500);
+
+    } catch (error) {
+        btn.textContent = 'Cannot connect to server';
     }
 }
 

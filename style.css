@@ -515,3 +515,67 @@ footer {
 .actions button {
     margin: 2px;
 }
+
+/* Profile form on My Account: fields line up on the left */
+.profile-form {
+    text-align: left;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5ddd0;   /* thin line between the buttons and the form */
+}
+
+.profile-form h3 {
+    color: #1E3B2C;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* The save button fills the width */
+.profile-form button {
+    width: 100%;
+    margin: 0;
+}
+
+/* Stats: 4 number boxes in a row (wrap on small screens) */
+.stats-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-box {
+    background-color: #FBF8F2;
+    border: 1px solid #e5ddd0;
+    border-radius: 10px;
+    padding: 20px 30px;
+    min-width: 180px;
+    color: #666;
+}
+
+/* The big number inside each box */
+.stat-box span {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #B5452B;
+}
+
+/* The two small tables side by side (one under the other on phones) */
+.stats-tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stats-tables .table-wrap {
+    flex: 1;
+    min-width: 280px;
+}
+
+.stats-tables h3 {
+    color: #1E3B2C;
+    font-size: 18px;
+    margin-bottom: 10px;
+}

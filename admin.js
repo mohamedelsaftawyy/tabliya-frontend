@@ -37,7 +37,7 @@ let ordersTimer = null;
 
 // ---------- Tabs ----------
 
-// Show one tab (orders / bookings / menu) and hide the others
+// Show one tab (stats / orders / bookings / menu / users) and hide the others
 function showTab(name) {
     document.querySelectorAll('.admin-tab').forEach(tab => {
         tab.style.display = 'none';
@@ -427,12 +427,148 @@ addDishForm.addEventListener('submit', async (e) => {
     }
 });
 
+// ---------- Users ----------
+
+// Get every user with an Activate / Deactivate button for customers
+async function loadUsers() {
+    const usersResult = document.getElementById('usersResult');
+
+    try {
+        const response = await fetch(`${API}/users`, {
+            method: 'GET',
+            credentials: 'include'
+        });
+
+        if (checkAccess(response)) {
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Failed to load users');
+        }
+
+        const table = document.createElement('table');
+        table.className = 'table';
+        table.innerHTML = '<thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody>';
+
+        data.data.forEach(user => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${esc(user.NAME)}</td>
+                <td>${esc(user.EMAIL)}</td>
+                <td>${esc(user.PHONE)}</td>
+                <td>${esc(user.ROLE)}</td>
+                <td>${user.IS_ACTIVE ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Deactivated</span>'}</td>
+                <td class="actions"></td>
+            `;
+
+            // Only customers get a button (the admin can't be deactivated)
+            if (user.ROLE === 'customer') {
+                const btn = document.createElement('button');
+                btn.className = user.IS_ACTIVE ? 'btn btn-sm btn-outline-danger' : 'btn btn-sm btn-success';
+                btn.textContent = user.IS_ACTIVE ? 'Deactivate' : 'Activate';
+                btn.addEventListener('click', () => setUserActive(user.ID, !user.IS_ACTIVE));
+                row.querySelector('.actions').appendChild(btn);
+            }
+
+            table.querySelector('tbody').appendChild(row);
+        });
+
+        usersResult.innerHTML = '';
+        usersResult.appendChild(table);
+
+    } catch (error) {
+        const msg = error instanceof TypeError
+            ? 'Cannot connect to server. Is the backend running?'
+            : error.message;
+        usersResult.innerHTML = `<p class="error">${esc(msg)}</p>`;
+    }
+}
+
+// Activate or deactivate a customer (PATCH /users/:id/status)
+async function setUserActive(id, isActive) {
+    try {
+        const response = await fetch(`${API}/users/${id}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ isActive })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        showMessage(data.message || 'Done', !response.ok);
+        loadUsers();
+    } catch (error) {
+        showMessage('Cannot connect to server', true);
+    }
+}
+
+// ---------- Stats ----------
+
+// Get the dashboard numbers and show them as boxes and two small tables
+async function loadStats() {
+    const statsBoxes = document.getElementById('statsBoxes');
+
+    try {
+        const response = await fetch(`${API}/stats`, {
+            method: 'GET',
+            credentials: 'include'
+        });
+
+        if (checkAccess(response)) {
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Failed to load stats');
+        }
+
+        const stats = data.data;
+
+        // The 4 number boxes
+        statsBoxes.innerHTML = `
+            <div class="stat-box"><span>${esc(stats.totalOrders)}</span>Orders</div>
+            <div class="stat-box"><span>${esc(stats.revenue)} EGP</span>Revenue</div>
+            <div class="stat-box"><span>${esc(stats.upcomingBookings)}</span>Upcoming bookings</div>
+            <div class="stat-box"><span>${esc(stats.customers)}</span>Customers</div>
+        `;
+
+        // Orders by status
+        let statusRows = '';
+        stats.ordersByStatus.forEach(row => {
+            statusRows += `<tr><td>${esc(statusLabels[row.STATUS])}</td><td>${esc(row.COUNT)}</td></tr>`;
+        });
+        document.getElementById('statusResult').innerHTML =
+            `<table class="table"><thead><tr><th>Status</th><th>Orders</th></tr></thead><tbody>${statusRows}</tbody></table>`;
+
+        // Top 5 dishes
+        let dishRows = '';
+        stats.topDishes.forEach(dish => {
+            dishRows += `<tr><td>${esc(dish.NAME)}</td><td>${esc(dish.SOLD)}</td></tr>`;
+        });
+        document.getElementById('topDishesResult').innerHTML =
+            `<table class="table"><thead><tr><th>Dish</th><th>Sold</th></tr></thead><tbody>${dishRows}</tbody></table>`;
+
+    } catch (error) {
+        const msg = error instanceof TypeError
+            ? 'Cannot connect to server. Is the backend running?'
+            : error.message;
+        statsBoxes.innerHTML = `<p class="error">${esc(msg)}</p>`;
+    }
+}
+
 // ---------- Start ----------
 
+loadStats();
 loadOrders();
 loadBookings();
 loadMenu();
 loadCategories();
+loadUsers();
 
 // Check for new orders every 15 seconds (same polling idea as the tracking page)
 ordersTimer = setInterval(loadOrders, 15000);

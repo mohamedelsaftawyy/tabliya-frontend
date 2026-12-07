@@ -14,6 +14,8 @@
 
     <button onclick="window.location.href='index.html#menu'">Browse Menu</button>
     <button id="logoutBtn" style="display:none">Logout</button>
+    <!-- Only shown to the admin (see loadUser below) -->
+    <button id="adminBtn" style="display:none" onclick="window.location.href='admin.html'">Admin Dashboard</button>
   </div>
 </div>
 
@@ -22,6 +24,7 @@
   const welcomeText = document.getElementById("welcomeText");
   const roleText = document.getElementById("roleText");
   const logoutBtn = document.getElementById("logoutBtn");
+  const adminBtn = document.getElementById("adminBtn");
 
   // Ask the backend who is logged in (the cookie proves it)
   async function loadUser() {
@@ -42,6 +45,11 @@
       welcomeText.textContent = "Welcome " + data.user.NAME;
       roleText.textContent = data.user.EMAIL + " (" + data.user.ROLE + ")";
       logoutBtn.style.display = "inline-block";
+
+      // Only the admin sees the dashboard button
+      if (data.user.ROLE === "admin") {
+        adminBtn.style.display = "inline-block";
+      }
     } catch (err) {
       welcomeText.textContent = "Cannot connect to server";
     }

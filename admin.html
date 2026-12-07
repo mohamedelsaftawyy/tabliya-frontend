@@ -31,27 +31,48 @@
 
             <!-- Tab buttons -->
             <div class="tab-buttons">
-                <button id="ordersBtn" class="btn btn-outline-dark tab-btn active" onclick="showTab('orders')">Orders</button>
+                <button id="statsBtn" class="btn btn-outline-dark tab-btn active" onclick="showTab('stats')">Stats</button>
+                <button id="ordersBtn" class="btn btn-outline-dark tab-btn" onclick="showTab('orders')">Orders</button>
                 <button id="bookingsBtn" class="btn btn-outline-dark tab-btn" onclick="showTab('bookings')">Bookings</button>
                 <button id="menuBtn" class="btn btn-outline-dark tab-btn" onclick="showTab('menu')">Menu</button>
+                <button id="usersBtn" class="btn btn-outline-dark tab-btn" onclick="showTab('users')">Users</button>
+            </div>
+
+            <!-- Stats tab (shown first) -->
+            <div id="statsTab" class="admin-tab">
+                <!-- Number boxes are added here by admin.js -->
+                <div id="statsBoxes" class="stats-boxes">
+                    <p class="placeholder">Loading stats...</p>
+                </div>
+
+                <div class="stats-tables">
+                    <div class="table-wrap">
+                        <h3>Orders by status</h3>
+                        <div id="statusResult"></div>
+                    </div>
+                    <div class="table-wrap">
+                        <h3>Top 5 dishes</h3>
+                        <div id="topDishesResult"></div>
+                    </div>
+                </div>
             </div>
 
             <!-- Orders tab -->
-            <div id="ordersTab" class="admin-tab">
+            <div id="ordersTab" class="admin-tab" style="display:none">
                 <p class="section-description">New orders appear automatically (checked every 15 seconds).</p>
                 <div id="ordersResult" class="table-wrap">
                     <p class="placeholder">Loading orders...</p>
                 </div>
             </div>
 
-            <!-- Bookings tab (hidden until its button is clicked) -->
+            <!-- Bookings tab -->
             <div id="bookingsTab" class="admin-tab" style="display:none">
                 <div id="bookingsResult" class="table-wrap">
                     <p class="placeholder">Loading bookings...</p>
                 </div>
             </div>
 
-            <!-- Menu tab (hidden until its button is clicked) -->
+            <!-- Menu tab -->
             <div id="menuTab" class="admin-tab" style="display:none">
 
                 <!-- Add a dish -->
@@ -89,6 +110,13 @@
 
                 <div id="menuResult" class="table-wrap">
                     <p class="placeholder">Loading menu...</p>
+                </div>
+            </div>
+
+            <!-- Users tab -->
+            <div id="usersTab" class="admin-tab" style="display:none">
+                <div id="usersResult" class="table-wrap">
+                    <p class="placeholder">Loading users...</p>
                 </div>
             </div>
         </div>

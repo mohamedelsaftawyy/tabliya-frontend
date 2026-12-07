@@ -478,3 +478,27 @@ footer {
 .track-card ul {
     padding-left: 20px;
 }
+
+/* Booking page banner uses the restaurant photo instead of the food photo */
+.booking-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('images/booking.jpg') center / cover;
+    padding: 70px 20px;
+}
+
+/* Drop-down lists look the same as the text inputs */
+.input-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+/* Green success message (e.g. "Booking request sent") */
+.success {
+    display: block;
+    color: #1E3B2C;
+    font-weight: bold;
+    margin-bottom: 10px;
+}

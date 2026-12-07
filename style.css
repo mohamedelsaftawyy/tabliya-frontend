@@ -423,3 +423,58 @@ footer {
     --bs-table-bg: #FBF8F2;
     vertical-align: middle;   /* text lines up with the photos and inputs */
 }
+
+/* Order tracking steps in one row */
+.track-steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px auto;
+}
+
+/* One step (not reached yet = grey) */
+.step {
+    padding: 10px 18px;
+    border-radius: 20px;
+    background-color: #e5ddd0;
+    color: #666;
+    font-weight: bold;
+}
+
+/* Finished steps = green */
+.step.done {
+    background-color: #1E3B2C;
+    color: white;
+}
+
+/* The step happening now = saffron and gently pulsing */
+.step.current {
+    background-color: #E3A72F;
+    color: #1E3B2C;
+    animation: pulse 1.5s infinite;   /* run the pulse animation forever */
+}
+
+/* Keyframes: grow a little in the middle of the animation, then back */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* Details card on the tracking page */
+.track-card {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.track-card h3 {
+    color: #1E3B2C;
+    font-size: 18px;
+    margin: 15px 0 8px;
+}
+
+.track-card ul {
+    padding-left: 20px;
+}

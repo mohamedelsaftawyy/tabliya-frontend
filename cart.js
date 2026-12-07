@@ -170,8 +170,9 @@ checkoutForm.addEventListener('submit', async (e) => {
 
         const data = await response.json().catch(() => ({}));
 
-        if (response.ok) {
-            window.location.href = 'orders.html';
+               if (response.ok) {
+            // Go straight to the tracking page of the new order
+            window.location.href = 'track.html?id=' + data.data.orderId;
         } else {
             checkoutErr.innerText = data.message || 'Could not place order';
         }

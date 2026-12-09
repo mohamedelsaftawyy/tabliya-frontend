@@ -88,7 +88,7 @@
     }
   }
 
-  // Save my details (PATCH /users/me)
+  // Save my details (PUT /users/me)
   profileForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -107,7 +107,7 @@
 
     try {
       const res = await fetch(`${API}/users/me`, {
-        method: "PATCH",
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ name, phone, address })

@@ -82,7 +82,7 @@ async function loadCart() {
 async function updateQuantity(id, quantity) {
     try {
         const response = await fetch(`${API}/cart/${id}`, {
-            method: 'PATCH',
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
             body: JSON.stringify({ quantity })
@@ -170,7 +170,7 @@ checkoutForm.addEventListener('submit', async (e) => {
 
         const data = await response.json().catch(() => ({}));
 
-               if (response.ok) {
+        if (response.ok) {
             // Go straight to the tracking page of the new order
             window.location.href = 'track.html?id=' + data.data.orderId;
         } else {

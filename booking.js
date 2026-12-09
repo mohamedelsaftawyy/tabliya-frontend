@@ -77,7 +77,7 @@ async function loadBookings() {
 async function cancelBooking(id) {
     try {
         await fetch(`${API}/reservations/${id}/cancel`, {
-            method: 'PATCH',
+            method: 'PUT',
             credentials: 'include'
         });
         loadBookings();

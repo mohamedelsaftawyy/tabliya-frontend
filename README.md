@@ -13,7 +13,7 @@ It talks to the backend (the tabliya-backend repo) using fetch, and sends the lo
 - orders.html: my orders
 - track.html: track the order, it checks the status every 10 seconds
 - booking.html: book a table and see or cancel my bookings
-- admin.html: admin dashboard for orders, bookings and the menu
+- admin.html: admin dashboard for stats, orders (with a Refresh button), bookings, the menu and users
 
 ## What I used
 - Bootstrap: for the tables, badges, buttons and inputs

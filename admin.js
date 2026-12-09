@@ -32,9 +32,6 @@ const bookingLabels = {
     cancelled: '<span class="badge bg-secondary">Cancelled</span>'
 };
 
-// Holds the setInterval timer for the orders list
-let ordersTimer = null;
-
 // ---------- Tabs ----------
 
 // Show one tab (stats / orders / bookings / menu / users) and hide the others
@@ -67,7 +64,6 @@ function checkAccess(response) {
     if (response.status === 403) {
         document.getElementById('adminContent').innerHTML =
             '<p class="error">Admins only. <a href="index.html">Back to the menu</a></p>';
-        clearInterval(ordersTimer);
         return true;
     }
     return false;
@@ -152,11 +148,11 @@ async function loadOrders() {
     }
 }
 
-// Move an order to its next status (PATCH /orders/:id/status)
+// Move an order to its next status (PUT /orders/:id/status)
 async function updateOrderStatus(id, status) {
     try {
         const response = await fetch(`${API}/orders/${id}/status`, {
-            method: 'PATCH',
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
             body: JSON.stringify({ status })
@@ -245,11 +241,11 @@ async function loadBookings() {
     }
 }
 
-// Confirm or cancel a booking (PATCH /reservations/:id/status)
+// Confirm or cancel a booking (PUT /reservations/:id/status)
 async function updateBookingStatus(id, status) {
     try {
         const response = await fetch(`${API}/reservations/${id}/status`, {
-            method: 'PATCH',
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
             body: JSON.stringify({ status })
@@ -323,11 +319,11 @@ async function loadMenu() {
     }
 }
 
-// Mark a dish available or sold out (PATCH /menu/:id/availability)
+// Mark a dish available or sold out (PUT /menu/:id/availability)
 async function setAvailability(id, isAvailable) {
     try {
         const response = await fetch(`${API}/menu/${id}/availability`, {
-            method: 'PATCH',
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
             body: JSON.stringify({ isAvailable })
@@ -487,11 +483,11 @@ async function loadUsers() {
     }
 }
 
-// Activate or deactivate a customer (PATCH /users/:id/status)
+// Activate or deactivate a customer (PUT /users/:id/status)
 async function setUserActive(id, isActive) {
     try {
         const response = await fetch(`${API}/users/${id}/status`, {
-            method: 'PATCH',
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
             body: JSON.stringify({ isActive })
@@ -569,6 +565,3 @@ loadBookings();
 loadMenu();
 loadCategories();
 loadUsers();
-
-// Check for new orders every 15 seconds (same polling idea as the tracking page)
-ordersTimer = setInterval(loadOrders, 15000);

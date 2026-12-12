@@ -5,7 +5,7 @@ This repo is the frontend. It is made with HTML, CSS and JavaScript.
 It talks to the backend (the tabliya-backend repo) using fetch, and sends the login cookie with every request.
 
 ## Pages
-- index.html: home page and menu (categories, search, last viewed dish, add to cart)
+- index.html: home page and menu (categories, search, last viewed dish, add to cart) and the Avengers: Doomsday countdown
 - signup.html: make a new account
 - login.html: log in
 - home.html: my account page (the admin also sees the Admin Dashboard button)
@@ -30,6 +30,9 @@ It talks to the backend (the tabliya-backend repo) using fetch, and sends the lo
 - Data from the backend is shown with textContent or esc() so no code can run from it (stops XSS)
 - The login token is in an HttpOnly cookie so JavaScript can't read it
 - The forms are checked before sending, and the backend checks them again
+
+## Bonus
+- Countdown (countdown.js): shows the time left until Avengers: Doomsday opens in Egypt. The page asks the backend every second and only shows the numbers, so the device time doesn't change it.
 
 ## Pictures
 The logo, the banner and the food pictures were made with Google Gemini for this project.
